@@ -1,0 +1,8 @@
+---
+- name: Grab and Display IP Address
+  hosts: all
+  gather_facts: yes
+  tasks:
+    - name: Show the target machine's IP address
+      ansible.builtin.debug:
+        msg: "The IP address of {{ inventory_hostname }} is {{ ansible_default_ipv4.address | default(ansible_host) }}"
